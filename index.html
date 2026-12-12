@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <h1>Community Events</h1>
+        <p>Plan, discover, and keep track of what's happening nearby.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="add-event-heading">
+        <h2 id="add-event-heading">Add an event</h2>
+        <div id="form-message" class="message" role="status" hidden></div>
+
+        <form id="event-form" novalidate>
+          <div class="field">
+            <label for="event-name">Event name</label>
+            <input id="event-name" name="name" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="event-date">Date</label>
+            <input id="event-date" name="date" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="event-description">Description</label>
+            <textarea
+              id="event-description"
+              name="description"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Add event</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="events-heading">
+        <div class="events-head">
+          <h2 id="events-heading">
+            Events <span id="event-count" class="count">(0)</span>
+          </h2>
+          <label class="sr-only" for="search">Search events</label>
+          <input
+            id="search"
+            class="search"
+            type="search"
+            placeholder="Search events..."
+          />
+        </div>
+
+        <div class="legend" aria-label="Event status legend">
+          <span class="legend-item">
+            <span class="dot dot-upcoming"></span>Upcoming
+          </span>
+          <span class="legend-item">
+            <span class="dot dot-past"></span>Past
+          </span>
+        </div>
+
+        <div id="events-list" class="events-grid"></div>
+        <p id="empty-state" class="empty" hidden>No events found.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> <strong>Community Events</strong></p>
+    </footer>
+
+    <script src="./Java.js"></script>
+  </body>
+</html>
